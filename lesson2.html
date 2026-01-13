@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 02: Digitization - Sampling</title>
+    <style>
+        :root {
+            --bg-dark: #050a18;
+            --card-bg: #0c1226;
+            --primary-blue: #3b82f6;
+            --accent-green: #4ed9c2;
+            --text-main: #ffffff;
+            --text-dim: #8fa0bc;
+            --border: #1e293b;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 30px;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover { color: var(--primary-blue); }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        .label { color: var(--accent-green); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; }
+        h1 { font-size: 2.5rem; margin: 10px 0; color: #92a9ff; }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .full-width { grid-column: 1 / -1; }
+
+        h2 { 
+            color: var(--primary-blue); 
+            margin-top: 0; 
+            border-left: 4px solid var(--primary-blue); 
+            padding-left: 15px; 
+        }
+        
+        ul { padding-left: 20px; color: var(--text-dim); }
+        li { margin-bottom: 10px; }
+
+        strong { color: var(--accent-green); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 15px;
+            text-align: left;
+        }
+
+        th { background-color: var(--primary-blue); color: white; }
+
+        .highlight-box {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--primary-blue);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .warning-box {
+            background: rgba(236, 72, 153, 0.1);
+            border-left: 4px solid #ec4899;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .formula {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            text-align: center;
+            color: var(--accent-green);
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="back-btn">← BACK TO SYLLABUS</a>
+
+    <header>
+        <div class="label">Lesson 02</div>
+        <h1>Digitization - Sampling</h1>
+        <p class="text-dim">Converting continuous analog signals into discrete digital representations</p>
+    </header>
+
+    <div class="section-grid">
+        <div class="card full-width">
+            <h2>Definition of Digitization</h2>
+            <p>The final step of digital image formation is <strong>digitization</strong>. This means sampling the gray values at a discrete set of points, which can be represented by a matrix.</p>
+            <p>Sampling may already occur in the sensor that converts collected photons into an electrical signal:</p>
+            <ul>
+                <li><strong>Conventional tube camera:</strong> Image is sampled in lines as an electron beam scans line by line</li>
+                <li><strong>CCD camera:</strong> Has a matrix of discrete sensors, each sensor is a sampling point on a 2-D grid</li>
+            </ul>
+            <div class="warning-box">
+                <strong>Important Note:</strong> At first glance, digitization of a continuous image appears to be an enormous loss of information, because a continuous function is reduced to a function on a grid of points.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Effects of Improper Sampling</h2>
+            <p>Sampling leads to a <strong>reduction in resolution</strong> - structures about the scale of the sampling distance and finer will be lost.</p>
+            <p>Considerable distortions occur if we sample an image that contains fine structures:</p>
+            <ul>
+                <li><strong>Moiré Effect:</strong> Image distortion in 2-D grids with different grid constants</li>
+                <li><strong>Aliasing:</strong> Similar phenomenon in one-dimensional signals and time series</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Aliasing Phenomenon</h2>
+            <p>When a signal with sinusoidal oscillation is sampled with a sampling distance slightly smaller than its wavelength, a much larger wavelength is observed.</p>
+            <div class="highlight-box">
+                This is a general phenomenon of signal processing. Image processing is only a special case in the more general field of signal theory.
+            </div>
+        </div>
+
+        <div class="card full-width">
+            <h2>Sampling Process</h2>
+            <p>Sampling means that all information is lost except at the grid points. Mathematically, this is a multiplication of the continuous function with a function that is zero everywhere except for the grid points.</p>
+            <div class="formula">
+                gs(x) = g(x) × Σ δ(x - rm,n)
+            </div>
+            <p>Where:</p>
+            <ul>
+                <li><strong>gs(x):</strong> Sampled image</li>
+                <li><strong>g(x):</strong> Original continuous image</li>
+                <li><strong>δ:</strong> Delta function (2-D comb or "bed-of-nails function")</li>
+                <li><strong>rm,n:</strong> Grid points</li>
+            </ul>
+        </div>
+
+        <div class="card full-width">
+            <h2>The Sampling Theorem</h2>
+            <div class="highlight-box">
+                <strong>Theorem:</strong> If the spectrum g(k) of a continuous function g(x) is band-limited, then it can be reconstructed exactly from samples with an appropriate distance.
+            </div>
+            <p><strong>Key Condition:</strong> To obtain no distortions, we must avoid overlapping of the periodically repeated copies of the image spectrum.</p>
+            <p><strong>Simple Rule:</strong> We will obtain a periodic structure correctly only if we take <strong>at least two samples per wavelength</strong>.</p>
+            <div class="formula">
+                Maximum wave number ≤ 1 / (2 × Δx)
+            </div>
+            <p>The maximum wave number that can be sampled without errors is called the <strong>Nyquist or limiting wave number</strong>.</p>
+        </div>
+
+        <div class="card">
+            <h2>Sampling Rate</h2>
+            <ul>
+                <li>Number of times that the amplitude of analog sound wave is taken/measured per unit time/per second</li>
+                <li>Higher sampling rate results in more accurate digital representation</li>
+                <li>Must sample at least twice per wavelength to avoid aliasing</li>
+                <li>Common rates: 44.1 kHz (CD quality), 48 kHz (professional audio)</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Sampling Resolution</h2>
+            <ul>
+                <li>The number of distinct values available to encode/represent each sample</li>
+                <li>Specified by the number of bits used to store/record each sample</li>
+                <li>Sometimes referred to as <strong>bit depth</strong></li>
+                <li>Higher sampling resolution = smaller quantization error</li>
+                <li>Common depths: 8-bit, 16-bit, 24-bit, or 32-bit</li>
+            </ul>
+        </div>
+
+        <div class="card full-width">
+            <h2>Image Formation Process</h2>
+            <p>The image formation process can be separated into three distinct steps:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Step</th>
+                        <th>Description</th>
+                        <th>Effect</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Image Formation</strong></td>
+                        <td>Optical system converts light into signal</td>
+                        <td>Blurring, attenuation of high frequencies</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Sampling</strong></td>
+                        <td>Discrete points on a grid are captured</td>
+                        <td>Loss of information between grid points</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Windowing</strong></td>
+                        <td>Limitation to a finite image matrix</td>
+                        <td>Reduced wave number resolution</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card full-width">
+            <h2>Reconstruction from Samples</h2>
+            <p>The sampling theorem ensures conditions for reconstruction, but we need suitable <strong>interpolation</strong> to perform the actual reconstruction.</p>
+            <div class="formula">
+                gr(x) = Σ h(x - rm,n) × gs(rm,n)
+            </div>
+            <p>Where interpolated points gr(x) are calculated from sampled values gs(rm,n) weighted with suitable factors depending on distance.</p>
+            <div class="warning-box">
+                <strong>Challenge:</strong> Perfect reconstruction requires the ideal interpolation function (sinc function), which decreases only with 1/x towards zero. This requires a large (mathematically infinite) image area.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Standard Sampling</h2>
+            <p>In standard sampling (e.g., ideal CCD camera), the mean value of an elementary cell is assigned to a corresponding sampling point.</p>
+            <p><strong>Important:</strong> Standard sampling does NOT perfectly conform to the sampling theorem. Moiré effects can still be observed with CCD cameras.</p>
+        </div>
+
+        <div class="card">
+            <h2>Spatial vs Fourier Domain</h2>
+            <p>Sampling and image size have reciprocal effects:</p>
+            <ul>
+                <li><strong>Dense sampling in x-space</strong> → Wide mesh in k-space</li>
+                <li><strong>Large image size</strong> → High wave number resolution</li>
+                <li><strong>Small sampling distance</strong> → High limiting wave number</li>
+            </ul>
+            <div class="highlight-box">
+                The scales in space and wave number domains are reciprocal to each other.
+            </div>
+        </div>
+
+        <div class="card full-width">
+            <h2>Key Takeaways</h2>
+            <ul>
+                <li>Digitization converts continuous signals into discrete sampled points</li>
+                <li>Improper sampling causes <strong>aliasing</strong> and <strong>Moiré effects</strong></li>
+                <li>The <strong>Sampling Theorem</strong> requires at least 2 samples per wavelength</li>
+                <li>Reconstruction requires proper interpolation techniques</li>
+                <li>Higher sampling rate and resolution improve digital representation quality</li>
+                <li>Trade-off exists between file size and representation accuracy</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>Contact: sherrost@yahoo.com | Tel: 01501827070 - 01017776756</p>
+        <p>Information Representation Course - Lesson 02</p>
+    </footer>
+</div>
+
+</body>
+</html>

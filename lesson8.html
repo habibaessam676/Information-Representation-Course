@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 08: Deciles and Quartiles</title>
+    <style>
+        :root {
+            --bg-dark: #050a18;
+            --card-bg: #0c1226;
+            --primary-blue: #3b82f6;
+            --accent-green: #4ed9c2;
+            --text-main: #ffffff;
+            --text-dim: #8fa0bc;
+            --border: #1e293b;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 30px;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover { color: var(--primary-blue); }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        .label { color: var(--accent-green); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; }
+        h1 { font-size: 2.5rem; margin: 10px 0; color: #92a9ff; }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .full-width { grid-column: 1 / -1; }
+
+        h2 { 
+            color: var(--primary-blue); 
+            margin-top: 0; 
+            border-left: 4px solid var(--primary-blue); 
+            padding-left: 15px; 
+        }
+        
+        ul { padding-left: 20px; color: var(--text-dim); }
+        li { margin-bottom: 10px; }
+
+        strong { color: var(--accent-green); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 15px;
+            text-align: left;
+        }
+
+        th { background-color: var(--primary-blue); color: white; }
+
+        .highlight-box {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--primary-blue);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .warning-box {
+            background: rgba(236, 72, 153, 0.1);
+            border-left: 4px solid #ec4899;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .formula {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            text-align: center;
+            color: var(--accent-green);
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="back-btn">← BACK TO SYLLABUS</a>
+
+    <header>
+        <div class="label">Lesson 08</div>
+        <h1>Deciles and Quartiles</h1>
+        <p class="text-dim">Exploring quantiles for dividing data distributions, including deciles for ten parts and quartiles for four parts</p>
+    </header>
+
+    <div class="section-grid">
+        <div class="card full-width">
+            <h2>Introduction to Deciles</h2>
+            <p><strong>Decile</strong> is a method that is used to<strong> divide a distribution into ten equal parts</strong>.</p>
+            <p>When data is divided into deciles a<strong> decile rank is assigned to each data point</strong> in order to sort the data into ascending or descending order.</p>
+            <p>A decile has<strong> 10 categorical buckets</strong> while a<strong> quartile has 4</strong> and a<strong> percentile has 100</strong>.</p>
+            <p>The concept of a decile is used widely in the field of finance and economics to perform the<strong> analysis of data</strong>.</p>
+            <p>It can be used to<strong> check the performance</strong> of a portfolio in the field of finance.</p>
+        </div>
+
+        <div class="card full-width">
+            <h2>What is Decile?</h2>
+            <p><strong>Decile</strong>,<strong> percentile</strong>,<strong> quartile</strong>, and<strong> quintile</strong> are different types of quantiles in statistics.</p>
+            <p>A<strong> quantile</strong> refers to a<strong> value that divides the observations in a sample into equal subsections</strong>.</p>
+            <p>There will always be 1 lesser quantile than the number of subsections created.</p>
+            <h2>Decile Definition</h2>
+            <p><strong>Decile</strong> is a type of<strong> quantile</strong> that divides the dataset into 10 equal subsections with the help of 9 data points.</p>
+            <p>Each section of the sorted data represents 1/10 of the original sample or population.</p>
+            <p><strong>Decile</strong> helps to<strong> order large amounts of data in the increasing or decreasing order</strong>.</p>
+            <p>This ordering is done by using a scale from 1 to 10 where each successive value represents an increase by 10 percentage points.</p>
+        </div>
+
+        <div class="card full-width">
+            <h2>Decile Class Rank</h2>
+            <p>To split the given data and order it according to some specified metric, statisticians use the decile rank also known as decile class rank.</p>
+            <p>Once the given data is divided into deciles then<strong> each subsequent data set is assigned a decile rank</strong>.</p>
+            <p>Each rank is<strong> based on an increase by 10 percentage points</strong> and is used to order the deciles in the increasing order.</p>
+            <p>The 5th decile of a distribution will give the<strong> value of the median</strong>.</p>
+        </div>
+
+        <div class="card full-width">
+            <h2>Decile Formula</h2>
+            <div class="formula">Ungrouped Data: D(x) = (n + 1) × (x / 10)</div>
+            <div class="formula">Grouped Data: D(x) = 1 + w ((Nx - C) / (f × 10))</div>
+        </div>
+
+        <div class="card full-width">
+            <h2>What Is a Quartile?</h2>
+            <p>A<strong> quartile</strong> is a statistical term that describes a division of observations into<strong> four defined intervals</strong> based on the values of the data and how they compare to the entire set of observations. Quartiles are organized into<strong> lower quartiles</strong>,<strong> median quartiles</strong>, and<strong> upper quartiles</strong>.</p>
+            <p>When the data points are arranged in increasing order, data are divided into four<strong> sections of 25% </strong>of the data each.</p>
+            <ul>
+                <li>Quartiles organize data into three points—a lower quartile, median, and upper quartile—to form four dataset groups.</li>
+                <li>Along with the minimum and maximum values of the data set, the quartiles divide a set of observations into four sections, each representing 25% of the observations.</li>
+                <li>Quartiles are used to calculate the<strong> interquartile range</strong>, which is<strong> a measure of variability around the median</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="card full-width">
+            <h2>Understanding Quartiles</h2>
+            <p>To understand the <strong>quartile</strong>, it is important to understand the median as a measure of central tendency.</p>
+            <p>The median in statistics is the middle value of a set of numbers.</p>
+            <p>It is the point at which exactly half of the data lies below and above the central value.</p>
+            <p>The median is a robust estimator of location but says nothing about how the data on either side of its value is spread or dispersed.</p>
+            <p>That's where the <strong>quartile steps</strong> in.</p>
+            <p>The <strong>quartile measures the spread of values above and below the median</strong> by dividing the distribution into four groups.</p>
+            <p>They are grouped into four sections of 25% of the data, with the second and third groups representing the interquartile range.</p>
+        </div>
+
+        <div class="card full-width">
+            <h2>Quartile Divisions</h2>
+            <p>Just like the <strong>median</strong> divides the data into half so that 50% of the measurement lies below the median and 50% lies above it, the <strong>quartile</strong> breaks down the data into quarters so that 25% of the measurements are less than the lower quartile, 50% are less than the median, and 75% are less than the upper quartile.</p>
+            <p><strong>There are three quartile values</strong> - a <strong>lower quartile</strong>, <strong>median</strong>, and <strong>upper quartile</strong> - which divide the data set into four ranges, each containing 25% of the data points:</p>
+            <ul>
+                <li><strong>First quartile</strong>: The set of data points between the minimum value and the first quartile.</li>
+                <li><strong>Second quartile</strong>: The set of data points between the lower quartile and the median.</li>
+                <li><strong>Third quartile</strong>: The set of data between the median and the upper quartile.</li>
+                <li><strong>Fourth quartile</strong>: The set of data points between the upper quartile and the maximum value of the data set.</li>
+            </ul>
+        </div>
+
+        <div class="card full-width">
+            <h2>Key Questions on Quartiles</h2>
+            <p><strong>How Do You Find the Lower Quartile of a Data Set?</strong></p>
+            <p><strong>How Do You Find the Upper Quartile of a Data Set?</strong></p>
+            <p><strong>What Is the Interquartile Range of a Data Set?</strong></p>
+            <p><strong>The Bottom Line</strong></p>
+        </div>
+
+        <div class="card full-width">
+            <h2>Conclusion</h2>
+            <p>Deciles and quartiles are essential quantiles for dividing and analyzing data distributions, providing insights into data ordering, performance analysis, and variability.</p>
+            <div class="highlight-box">
+                <strong>Key Insight:</strong> These tools help in sorting data into equal parts for better understanding in fields like finance, economics, and statistics.
+            </div>
+        </div>
+
+        <div class="card full-width">
+            <h2>Key Takeaways</h2>
+            <ul>
+                <li>Deciles divide data into 10 equal parts using 9 points, useful for ranking and analysis in finance.</li>
+                <li>Decile ranks order data with 10% increments; the 5th decile is the median.</li>
+                <li>Quartiles divide data into 4 equal parts using 3 points, measuring spread around the median.</li>
+                <li>The interquartile range assesses variability between the lower and upper quartiles.</li>
+                <li>Quantiles like deciles and quartiles always have one less divider than the number of sections created.</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>Contact: sherrost@yahoo.com | Tel: 01501827070 - 01017776756</p>
+        <p>Information Representation Course - Lesson 08</p>
+    </footer>
+</div>
+
+</body>
+</html>

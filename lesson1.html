@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 01: Information Representation and Processing</title>
+    <style>
+        :root {
+            --bg-dark: #050a18;
+            --card-bg: #0c1226;
+            --primary-blue: #3b82f6;
+            --accent-green: #4ed9c2;
+            --text-main: #ffffff;
+            --text-dim: #8fa0bc;
+            --border: #1e293b;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 30px;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover { color: var(--primary-blue); }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        .label { color: var(--accent-green); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; }
+        h1 { font-size: 2.5rem; margin: 10px 0; color: #92a9ff; }
+
+        /* Content Sections */
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .full-width { grid-column: 1 / -1; }
+
+        h2 { 
+            color: var(--primary-blue); 
+            margin-top: 0; 
+            border-left: 4px solid var(--primary-blue); 
+            padding-left: 15px; 
+        }
+        
+        ul { padding-left: 20px; color: var(--text-dim); }
+        li { margin-bottom: 10px; }
+
+        strong { color: var(--accent-green); }
+
+        /* The Comparison Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 15px;
+            text-align: left;
+        }
+
+        th { background-color: var(--primary-blue); color: white; }
+
+        .highlight-box {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--primary-blue);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="back-btn">← BACK TO SYLLABUS</a>
+
+    <header>
+        <div class="label">Lesson 01</div>
+        <h1>Information Representation and Processing</h1>
+        <p class="text-dim">Foundational concepts of digital information systems and human perception</p>
+    </header>
+
+    <div class="section-grid">
+        <div class="card full-width">
+            <h2>Human Characteristics</h2>
+            <p>Among the five human senses, <strong>vision </strong> and <strong>hearing</strong> are considered to be the most sophisticated due to their substantial representation within the cortical regions of the central nervous system.</p>
+            <p>Surprisingly, although there is some understanding of higher levels of bimodal perception, there has been little investigation of the relationship between the more fundamental aspects of human <strong> vision </strong> and <strong> hearing </strong>.</p>
+            <div class="highlight-box">
+                <strong>In our course:</strong> We will concern ourselves with these two senses from a computer systems-based view. We will discuss the methods of representing audio and video in our computer systems.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>What is a Digital Ecosystem?</h2>
+            <p>A <strong>digital ecosystem</strong> is a group of interconnected information technology resources that can function as a unit.</p>
+            <ul>
+                <li>Made up of suppliers, customers, trading partners</li>
+                <li>Applications and third-party data service providers</li>
+                <li>All respective technologies</li>
+            </ul>
+            <p>The digital ecosystem map is a visual diagram of all <strong> digital tools </strong> and <strong> platforms </strong> used within an organization.</p>
+        </div>
+
+        <div class="card">
+            <h2>Digital Communication</h2>
+            <p><strong>Digital Communication</strong> is the process of exchanging information, messages, and ideas using digital technologies and platforms.</p>
+            <p>It involves the <strong> transmission </strong> and <strong> reception </strong> of data through electronic devices and networks.</p>
+            <p>Digital Communication enables real-time interaction, instant messaging, video conferencing, and sharing of multimedia content across vast distances.</p>
+        </div>
+
+        <div class="card full-width">
+            <h2>Data Representation</h2>
+            <p>Data can be anything which represents a specific result or any number, text, image, audio, video, etc.</p>
+            <p><strong>Forms of data representation:</strong> At present, information comes in different forms:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Numbers</th>
+                        <th>Text</th>
+                        <th>Images</th>
+                        <th>Audio</th>
+                        <th>Video</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="5" style="text-align: center;">The main concern in our course will relate to <strong> auditory </strong> and <strong> visual </strong> representation of data.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Analogue Data</h2>
+            <p>An <strong>analog signal</strong> is any continuous signal for which the time-varying feature (variable) of the signal is a representation of some other time-varying quantity.</p>
+            <p>In other words, it is analogous to another time-varying signal.</p>
+            <div class="highlight-box">
+                Continuous wave representation with infinite possible values at any given moment.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Digital Data</h2>
+            <p><strong>Computers can only work with digital information.</strong> Everything that they process must first be turned into a digital signal in one of two states: 'on' or 'off'.</p>
+            <div class="highlight-box">
+                Discrete representation using binary: <strong>0</strong> (off) or <strong>1</strong> (on)
+            </div>
+        </div>
+
+        <div class="card full-width">
+            <h2>Binary Terminology</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Term</th>
+                        <th>Description</th>
+                        <th>Size</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>BIT</strong></td>
+                        <td>Binary Digit - the smallest unit of data</td>
+                        <td>1 binary digit (0 or 1)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>NIBBLE</strong></td>
+                        <td>Half of a byte</td>
+                        <td>4 bits</td>
+                    </tr>
+                    <tr>
+                        <td><strong>BYTE</strong></td>
+                        <td>Standard unit of data storage</td>
+                        <td>8 bits</td>
+                    </tr>
+                    <tr>
+                        <td><strong>REGISTER</strong></td>
+                        <td>Small amounts of available storage for specific purposes with quick access time</td>
+                        <td>Multiple bytes (group of bits)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card full-width">
+            <h2>Key Concepts</h2>
+            <ul>
+                <li><strong>Binary:</strong> A numbering scheme with only two possible values for each digit: 0 and 1</li>
+                <li><strong>Digit:</strong> Any of the numerals from 0 to 9, especially when forming part of a number</li>
+                <li><strong>Nibble:</strong> Can be conveniently represented by one hexadecimal digit</li>
+                <li><strong>Digital Processing:</strong> All information must be converted to binary (0s and 1s) for computer processing</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>Contact: sherrost@yahoo.com | Tel: 01501827070 - 01017776756</p>
+        <p>Information Representation Course - Lesson 01</p>
+    </footer>
+</div>
+
+</body>
+</html>

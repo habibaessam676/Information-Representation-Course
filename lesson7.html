@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 07: Mean, Standard Deviation, and Confidence Levels</title>
+    <style>
+        :root {
+            --bg-dark: #050a18;
+            --card-bg: #0c1226;
+            --primary-blue: #3b82f6;
+            --accent-green: #4ed9c2;
+            --text-main: #ffffff;
+            --text-dim: #8fa0bc;
+            --border: #1e293b;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 30px;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover { color: var(--primary-blue); }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        .label { color: var(--accent-green); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; }
+        h1 { font-size: 2.5rem; margin: 10px 0; color: #92a9ff; }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .full-width { grid-column: 1 / -1; }
+
+        h2 { 
+            color: var(--primary-blue); 
+            margin-top: 0; 
+            border-left: 4px solid var(--primary-blue); 
+            padding-left: 15px; 
+        }
+        
+        ul { padding-left: 20px; color: var(--text-dim); }
+        li { margin-bottom: 10px; }
+
+        strong { color: var(--accent-green); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 15px;
+            text-align: left;
+        }
+
+        th { background-color: var(--primary-blue); color: white; }
+
+        .highlight-box {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--primary-blue);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .warning-box {
+            background: rgba(236, 72, 153, 0.1);
+            border-left: 4px solid #ec4899;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .formula {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            text-align: center;
+            color: var(--accent-green);
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="back-btn">← BACK TO SYLLABUS</a>
+
+    <header>
+        <div class="label">Lesson 07</div>
+        <h1>Mean, Standard Deviation, and Confidence Levels</h1>
+        <p class="text-dim">Exploring measures of central tendency, variability, normal distributions, and statistical confidence</p>
+    </header>
+
+    <div class="section-grid">
+        <div class="card full-width">
+            <h2>Measures of Location: Median and Mean</h2>
+            <p>The <strong>median</strong> is known as a measure of location; that is, it tells us <strong>where the data are</strong>.</p>
+            <p>we do not need to know all the exact values to <strong>calculate the median</strong>; if we made the smallest value even smaller or the largest value even larger, it would not change the value of the median.</p>
+            <p>Thus the <strong>median</strong> does not use all the information in the data and so it can be shown to be <strong>less efficient than the mean or average</strong>, which does use all values of the data.</p>
+            <p>To calculate the mean we <strong>add up the observed values</strong> and divide by the number of them.</p>
+            <p>As well as measures of location we need measures of how variable the data are.</p>
+            <p>We met two of these measures, the <strong>range</strong> and <strong>interquartile range</strong>.</p>
+            <p>The <strong>range</strong> is an important measurement, for figures at the <strong>top and bottom</strong> of it denote the findings furthest removed from the generality.</p>
+            <p>However, they <strong>do not give much indication of the spread of observations about the mean</strong>.</p>
+            <p>This is where the <strong>standard deviation (SD)</strong> comes in.</p>
+        </div>
+
+        <div class="card full-width">
+            <h2>Standard Deviation and Normal Distribution</h2>
+            <p>The theoretical basis of the <strong>standard deviation</strong> is complex and need not trouble the ordinary user.</p>
+            <p>The <strong>Normal distribution</strong> is represented by a family of <strong>curves</strong> defined uniquely by <strong>two parameters</strong>, which are the <strong>mean</strong> and the <strong>standard deviation</strong> of the population.</p>
+            <p>The curves are always symmetrically bell shaped, but the extent to which the bell is compressed or flattened out depends on the standard deviation of the population.</p>
+            <p>However, the mere fact that a curve is bell shaped does not mean that it represents a <strong>Normal distribution</strong>, because other distributions may have a similar sort of shape.</p>
+            <h2>What Is a Normal Distribution?</h2>
+            <p>Normal distribution, also known as the Gaussian distribution, is a <strong>probability distribution</strong> that is symmetric about the <strong>mean</strong>, showing that <strong>data near the mean</strong> are <strong>more frequent in occurrence</strong> than data far from the mean.</p>
+            <p>The normal distribution appears as a "bell curve" when graphed.</p>
+            <ul>
+                <li>The normal distribution is the proper term for a <strong>probability bell curve</strong>.</li>
+                <li>In a normal distribution, the <strong>mean</strong> is zero and the <strong>standard deviation</strong> is 1.</li>
+                <li>Normal distributions are <strong>symmetrical</strong>, but <strong>not all symmetrical distributions are normal</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="card full-width">
+            <h2>The Standard Normal Distribution</h2>
+            <p>The <strong>standard normal distribution</strong>, also called the <strong>z-distribution</strong>, is a <strong>special normal distribution</strong> where the mean is 0 and the standard deviation is 1.</p>
+        </div>
+
+        <div class="card full-width">
+            <h2>Skewness</h2>
+            <p><strong>Skewness</strong> measures the<strong> degree of symmetry</strong> of a distribution.</p>
+            <p>The normal distribution is symmetric and has a skewness of zero.</p>
+            <p>If the distribution of a data set instead has a skewness less than zero, or negative skewness (left-skewness), then the left tail of the distribution is longer than the right tail; positive skewness (right-skewness) implies that the right tail of the distribution is longer than the left.</p>
+        </div>
+
+        <div class="card full-width">
+            <h2>Introduction to Standard Deviation Applications</h2>
+            <p>The skill of standing out online is needed more than ever in today's digital world.</p>
+            <p>Whether to become a young marketer or grow one's brand, it is most important to learn digital marketing concepts.</p>
+            <p>With<strong> Digital Marketing Live Training Program</strong>, you can do all that, right in line with what any willing student needs.</p>
+            <p>We need to focuses on hands-on training in<strong> SEO</strong>,<strong> Social Media</strong>, and<strong> Content Marketing</strong>.</p>
+            <p>Build the skills to make a difference in creating campaigns and driving accurate results.</p>
+            <p>Set trends, not follow them.</p>
+            <p>Standard deviation is a statistical measure that tells us<strong> how spread out numbers are in a dataset</strong>.</p>
+            <p>It shows the<strong> variation or dispersion from the average</strong> (mean).</p>
+            <p>It helps in understanding how consistent or variable the data is.</p>
+            <p>From finance and quality control to education, sports, and even weather forecasting, there are many practical uses of standard deviation.</p>
+            <p>Today, we are going to learn about some of the most important real-life applications of standard deviation.</p>
+        </div>
+
+        <div class="card full-width">
+            <h2>Standard Deviation Overview</h2>
+            <p><strong>Standard deviation</strong> is a statistical measure that quantifies the amount of variation or dispersion in a set of values around the mean.</p>
+            <p>A<strong> low standard deviation indicates that the values are close to the mean</strong>, while a<strong> high standard deviation suggests that the values are spread out over a wider range</strong>.</p>
+            <p>It is commonly used to identify outliers and assess the spread of data points.</p>
+            <p>Real Life Applications of Standard Deviation</p>
+            <p>Some of the common fields where standard deviation is used are:</p>
+            <ul>
+                <li>Finance</li>
+                <li>Quality Control</li>
+                <li>Weather Forecasting</li>
+                <li>Health and Medicine</li>
+                <li>Market Research</li>
+            </ul>
+        </div>
+
+        <div class="card full-width">
+            <h2>Use of Standard Deviation</h2>
+            <p>Standard deviation is widely used in statistics and various fields for several purposes:</p>
+            <ul>
+                <li><strong>Measuring variability:</strong> It provides a quantified measure of how much individual data points deviate from the mean, giving insights into the spread of the data distribution.</li>
+                <li><strong>Assessing risk:</strong> In finance, standard deviation is used to measure the volatility or risk associated with an investment. Higher standard deviation implies greater variability in returns, indicating higher risk.</li>
+                <li><strong>Quality control:</strong> In manufacturing and quality assurance, standard deviation helps to assess the consistency and uniformity of products by measuring the variation of a process or product characteristic.</li>
+                <li><strong>Data analysis:</strong> Standard deviation helps in comparing datasets by providing a standardized measure of variability, allowing for meaningful comparisons between groups or populations.</li>
+                <li><strong>Inferential statistics:</strong> It plays a crucial role in hypothesis testing and confidence interval estimation. For instance, it helps determine the margin of error in sample surveys and assess whether observed differences between groups are statistically significant.</li>
+            </ul>
+        </div>
+
+        <div class="card full-width">
+            <h2>Confidence Intervals</h2>
+            <p>The amount of certainty that the true values of the data lie within the stated number in your market research study.</p>
+            <p>When you make an <strong>estimate in statistics</strong>, whether it is a summary statistic or a test statistic, there is always <strong>uncertainty</strong> around that estimate because the number is based on a sample of the population you are studying.</p>
+            <p>The <strong>confidence interval</strong> is the range of values that you expect your estimate to fall between a certain percentage of the time if you run your experiment again or re-sample the population in the same way.</p>
+            <p>The <strong>confidence level</strong> is the percentage of times you expect to reproduce an estimate between the upper and lower bounds of the confidence interval, and is set by the <strong>alpha value</strong>.</p>
+            <p>What exactly is a confidence interval?</p>
+            <p>A confidence interval is the <strong>mean</strong> of your <strong>estimate plus and minus</strong> the variation in that estimate.</p>
+            <p>This is the range of values you expect your estimate to fall between if you redo your test, within a certain level of confidence.</p>
+            <p><strong>Confidence</strong>, in statistics, is another way to describe <strong>probability</strong>.</p>
+            <p>For example, if you construct a confidence interval with a 95% confidence level, you are confident that 95 out of 100 times the estimate will fall between the upper and lower values specified by the confidence interval.</p>
+        </div>
+
+        <div class="card full-width">
+            <h2>More on Confidence Intervals</h2>
+            <p>What exactly is a<strong> confidence interval</strong>?</p>
+            <p>Your desired confidence level is usually one minus the alpha (α) value you used in your<strong> statistical test:</strong></p>
+            <p>Confidence level = 1 - α</p>
+            <p>So if you use an alpha value of p < 0.05 for statistical significance, then your confidence level would be 1 - 0.05 = 0.95, or 95%.</p>
+            <p>When do you use<strong> confidence intervals</strong>?</p>
+            <p>You can calculate<strong> confidence intervals</strong> for many kinds of<strong> statistical estimates</strong>,<strong> including:</strong></p>
+            <ul>
+                <li>Proportions</li>
+                <li>Population means</li>
+                <li>Differences between population means or proportions</li>
+                <li>Estimates of variation among groups</li>
+            </ul>
+            <p>These are all point estimates, and don't give any information about the variation around the number.</p>
+            <p>Confidence intervals are useful for communicating the variation around a point estimate.</p>
+        </div>
+
+        <div class="card full-width">
+            <h2>Conclusion</h2>
+            <p>Understanding mean, standard deviation, and confidence intervals is crucial for analyzing data variability, distributions, and making informed statistical inferences.</p>
+            <div class="highlight-box">
+                <strong>Key Insight:</strong> These measures provide insights into data location, spread, and reliability, essential for fields like finance, quality control, and research.
+            </div>
+        </div>
+
+        <div class="card full-width">
+            <h2>Key Takeaways</h2>
+            <ul>
+                <li>The median indicates data location but is less efficient than the mean, which uses all data values.</li>
+                <li>Standard deviation measures data variability around the mean, central to normal distributions.</li>
+                <li>Normal distributions are symmetric bell curves with mean 0 and SD 1 in standard form.</li>
+                <li>Skewness assesses distribution symmetry; zero for normal distributions.</li>
+                <li>Standard deviation applications include finance (risk), quality control, weather, health, and market research.</li>
+                <li>Confidence intervals quantify uncertainty around estimates, typically at 95% level.</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>Contact: sherrost@yahoo.com | Tel: 01501827070 - 01017776756</p>
+        <p>Information Representation Course - Lesson 07</p>
+    </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 03: Quantization - Coding</title>
+    <style>
+        :root {
+            --bg-dark: #050a18;
+            --card-bg: #0c1226;
+            --primary-blue: #3b82f6;
+            --accent-green: #4ed9c2;
+            --text-main: #ffffff;
+            --text-dim: #8fa0bc;
+            --border: #1e293b;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 30px;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover { color: var(--primary-blue); }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        .label { color: var(--accent-green); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; }
+        h1 { font-size: 2.5rem; margin: 10px 0; color: #92a9ff; }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .full-width { grid-column: 1 / -1; }
+
+        h2 { 
+            color: var(--primary-blue); 
+            margin-top: 0; 
+            border-left: 4px solid var(--primary-blue); 
+            padding-left: 15px; 
+        }
+        
+        ul { padding-left: 20px; color: var(--text-dim); }
+        li { margin-bottom: 10px; }
+
+        strong { color: var(--accent-green); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 15px;
+            text-align: left;
+        }
+
+        th { background-color: var(--primary-blue); color: white; }
+
+        .highlight-box {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--primary-blue);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .warning-box {
+            background: rgba(236, 72, 153, 0.1);
+            border-left: 4px solid #ec4899;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .formula {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            text-align: center;
+            color: var(--accent-green);
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="back-btn">← BACK TO SYLLABUS</a>
+
+    <header>
+        <div class="label">Lesson 03</div>
+        <h1>Quantization - Coding</h1>
+        <p class="text-dim">Fundamental Concepts: Sampling, Quantization, and Encoding</p>
+    </header>
+
+    <div class="section-grid">
+        <div class="card full-width">
+            <h2>Nyquist-Shannon Sampling Theorem</h2>
+            <p>A <strong> foundational idea </strong> in information theory and signal processing is the Nyquist-Shannon Sampling Theorem, sometimes known as the Nyquist Theorem.</p>
+            <p>It establishes a <strong> crucial correlation </strong> between the sampling frequency of a signal and its bandwidth, laying the foundation for the transformation of continuous analog signals into discrete digital signals.</p>
+            <p>According to the theory, if a continuous-time signal is band-limited and the sampling rate is at least twice the signal bandwidth (or, for baseband signals, twice the highest frequency component), the signal may be uniquely represented in its samples and retrieved back from them.</p>
+            <div class="formula">
+                F_s ≥ 2F_max
+            </div>
+            <p>where F_s is the sampling frequency (or sampling rate), and F_max is the highest frequency component present in the baseband signal.</p>
+            <div class="highlight-box">
+                <strong>Significance:</strong> This theorem is significant because it establishes the prerequisites for a flawless reproduction of the original analog signal from its samples. If the sampling theorem is broken, it is impossible to recover the original signal properly and information gets lost.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Nyquist Rate</h2>
+            <p>The <strong> Nyquist-Shannon Sampling Theorem </strong> is the source of the phrase "Nyquist Rate," which denotes the lowest rate at which a signal must be sampled in order to prevent information loss.</p>
+            <p>The highest frequency component of the baseband signal is double what the Nyquist Rate is.</p>
+            <div class="formula">
+                Nyquist Rate = 2 × F_max
+            </div>
+            <p><strong>High-frequency components </strong> are reflected into lower frequencies when the sampling rate is lower than the Nyquist Rate, a process known as "aliasing," which results in distortion in the reconstructed signal.</p>
+            <div class="warning-box">
+                <strong>Important Note:</strong> It is crucial to remember that the Nyquist Rate is the very minimum sampling rate that may theoretically be used for flawless reconstruction. In order to accommodate for faults in the actual implementation of filters and other components, a slightly higher sample rate is sometimes utilized.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Sampling Process</h2>
+            <p>A<strong> continuous analog signal</strong> is first transformed into a<strong> discrete digital signal</strong> by<strong> sampling</strong>.</p>
+            <p>The procedure entails<strong> periodic measurements or snapshots</strong> of the<strong> analog signal's amplitude</strong> at predetermined periods in<strong> time</strong>.</p>
+            <p>The<strong> discrete set</strong> of data points that these pictures, or samples, reflect the original signal in the digital realm.</p>
+            <p>The<strong> sample rate</strong> or<strong> sampling frequency</strong> is the frequency at which these photographs are taken.</p>
+            <div class="formula">
+                x[n] = x(nT_s)
+            </div>
+            <p>where<strong> T_s</strong> is the sampling period (the time interval between consecutive samples),<strong> n</strong> is an integer, and<strong> x[n]</strong> denotes the value of the signal at the<strong> nth</strong> sample.</p>
+            <p>In real life, sample and hold circuits are typically used to execute the sampling process. These circuits collect and hold the signal value for a brief period of time.</p>
+        </div>
+
+        <div class="card full-width">
+            <h2>Sampling Rate and Aliasing</h2>
+            <p>According to the<strong> Nyquist-Shannon Sampling Theorem</strong>, for an accurate representation of the<strong> baseband</strong> signal, the<strong> sample rate</strong> must be at least twice the highest frequency component.</p>
+            <p><strong> Aliasing</strong> happens when the<strong> sampling rate falls below this limit</strong> (the Nyquist Rate).</p>
+            <p>A phenomenon known as<strong> aliasing</strong> occurs when the<strong> signal's higher and lower frequency components cannot be distinguished from one another</strong>.</p>
+            <p>In essence, higher frequencies are "<strong> folded</strong>" back into lower frequencies or "<strong> aliased</strong>" into them, which distorts or presents the original signal<strong> incorrectly</strong>.</p>
+            <p>This occurs as a result of the samples'<strong> inability to accurately record the high-frequency components' quick changes at low sampling rates</strong>, which makes those changes seem as slower fluctuations.</p>
+            <div class="highlight-box">
+                <strong>Prevention:</strong> It is standard procedure to apply an<strong> anti-aliasing filter</strong> prior to sampling in order to prevent aliasing. This low-pass filter removes or weakens the signal's high-frequency components that are above the Nyquist frequency.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Quantization Process</h2>
+            <p><strong> Quantization</strong> comes after<strong> sampling</strong> as a crucial step in converting continuous analog signals to digital signals.</p>
+            <p>A<strong> continuous set of values</strong> (like voltage levels) is<strong> quantized into a discrete set of values</strong>.</p>
+            <p>During the analog-to-digital conversion process,<strong> each sampled value is matched with the closest value among a limited number of discrete levels</strong>.</p>
+            <p>Consider the sampled signal's amplitude as a continuous range. This range is<strong> split into quantized fixed intervals</strong>, each of which corresponds to a distinct digital code or level.</p>
+            <p>The quantity of these intervals, or quantization levels, is determined by the<strong> quantization resolution</strong>, expressed in bits.</p>
+            <p>For example, there are<strong> 2^3 = 8 different levels</strong> to which the sampled values may be translated with a<strong> 3-bit quantizer</strong>.</p>
+        </div>
+
+        <div class="card">
+            <h2>Quantization Error</h2>
+            <p>Since quantization converts a continuous collection of values to a discrete set, it naturally involves an approximation<strong> inaccuracy</strong>.</p>
+            <p>The discrepancy between the<strong> actual sampled value</strong> and the<strong> quantized value</strong> to which it is mapped is referred to as<strong> quantization error</strong>.</p>
+            <p>Since the nature of<strong> quantization error</strong> is largely<strong> unpredictable</strong>, it may be thought of as<strong> noise added</strong> to the signal.</p>
+            <p>It can, however, be examined and its consequences recognized.</p>
+            <p>The error is often constrained to<strong> ±(1/2)</strong> of the<strong> quantization step size</strong>, which is the separation between neighboring quantization levels.</p>
+            <p>As was already established, the<strong> resolution of the quantizer</strong> - typically measured in<strong> bits</strong> - determines the number of quantization levels.</p>
+            <p>The number of<strong> quantization levels increases with resolution</strong>, while the<strong> quantization error decreases</strong>.</p>
+            <p>There are<strong> 2^N</strong> quantization levels for<strong> an N-bit quantizer</strong>. An 8-bit quantizer, for instance, will have<strong> 2^8 = 256 levels</strong>.</p>
+        </div>
+
+        <div class="card full-width">
+            <h2>Encoding Process</h2>
+            <p>The process of converting an analog signal to a digital signal continues with<strong> encoding</strong> after the analog signal has been<strong> sampled and quantized</strong>.</p>
+            <p>Each<strong> quantized value</strong> is represented using a<strong> binary code in this manner</strong>.</p>
+            <p>The<strong> resolution of binary encoding</strong>, which employs combinations<strong> of 0s and 1s</strong>, depends on the amount of<strong> bits</strong> utilized in this representation.</p>
+            <p>For instance, 256 (2^8) distinct quantization levels may be represented using 8 bits.</p>
+            <p>A distinct binary code is assigned to each quantized sample.</p>
+            <p>Practical<strong> ADCsx</strong> frequently employ binary numbers (<strong> base-2</strong>) for the<strong> binary encoding</strong>, where each bit denotes a power of 2.</p>
+            <p>The<strong> 2^0</strong> place is represented by the<strong> least significant bit</strong> (<strong>LSB</strong>), whereas the<strong> most significant bit</strong> (<strong> MSB</strong>) indicates the largest power of 2.</p>
+            <p>The quantized amplitude of the sample is directly represented in digital form by the binary integer.</p>
+        </div>
+
+        <div class="card full-width">
+            <h2>Companding Techniques</h2>
+            <p>In some circumstances, the<strong> analog signal's amplitude range may be excessively wide or the signal may have a lot of amplitude variation</strong>.</p>
+            <p>In such cases,<strong> linear encoding might not be the most effective method of signal representation</strong>.</p>
+            <p>In these circumstances,<strong> companding is a technique used to increase encoding effectiveness</strong>.</p>
+            <p><strong> and expansion</strong> are<strong> combined</strong> in the process of<strong> companding</strong>.</p>
+            <p>It is a technique for<strong> mapping the output code</strong> words to the input analog amplitude levels<strong> logarithmically</strong>.</p>
+            <p>This implies that although<strong> bigger amplitudes</strong> are encoded more<strong> coarsely</strong>,<strong> smaller signal amplitudes</strong> are encoded with<strong> greater resolution</strong>.</p>
+        </div>
+
+        <div class="card full-width">
+            <h2>A/D Conversion Overview</h2>
+            <p>The analog-to-digital (A/D) conversion process involves three main stages: Sampling, Quantization, and Coding.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Stage</th>
+                        <th>Description</th>
+                        <th>Input/Output</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Sampler</strong></td>
+                        <td>Converts analog signal to discrete-time signal</td>
+                        <td>Analog signal → Discrete-time signal</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Quantizer</strong></td>
+                        <td>Maps discrete-time values to quantized levels</td>
+                        <td>Discrete-time signal → Quantized signal</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Coder</strong></td>
+                        <td>Encodes quantized values into binary codes</td>
+                        <td>Quantized signal → Digital signal</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card full-width">
+            <h2>Key Takeaways</h2>
+            <ul>
+                <li>The Nyquist-Shannon Theorem defines the minimum sampling rate for accurate signal reconstruction.</li>
+                <li>Aliasing occurs when sampling below the Nyquist Rate, causing distortion.</li>
+                <li>Quantization introduces approximation errors but enables digital representation.</li>
+                <li>Higher bit resolution reduces quantization error but increases data size.</li>
+                <li>Encoding converts quantized levels to binary for digital storage/transmission.</li>
+                <li>Companding improves efficiency for signals with wide dynamic ranges.</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>Contact: sherrost@yahoo.com | Tel: 01501827070 - 01017776756</p>
+        <p>Information Representation Course - Lesson 03</p>
+    </footer>
+</div>
+
+</body>
+</html>
