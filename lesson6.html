@@ -119,6 +119,15 @@
             color: var(--accent-green);
         }
 
+        .binary-example {
+            font-family: 'Courier New', monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+            display: inline-block;
+        }
+
         footer {
             margin-top: 60px;
             text-align: center;
@@ -143,7 +152,7 @@
     <div class="section-grid">
         <div class="card full-width">
             <h2>Parity Bit</h2>
-            <p>A <strong>parity bit</strong> is a bit transmitted with EACH byte of data to use it in checking the data.</p>
+            <p>A parity bit is a bit transmitted with EACH byte of data to use it in checking the data.</p>
             <p>The idea is to count the number of 1's in the byte (including the check bit) & there are two types of parity bit check:</p>
             <ul>
                 <li><strong>Odd Parity</strong>: Which means that number of 1's in the byte is an odd number (including the parity bit)</li>
@@ -151,16 +160,29 @@
             </ul>
             <p>Let us take an example</p>
             <p>If we have a bit like below:</p>
+            <div class="binary-example">0 0 1 0 1 0 0</div>
             <p>What should the parity bit has to be?</p>
             <p>As we can note, number of 1's in this byte is 2, which is an even number. So,</p>
             <p>To use odd check, the parity have to be 1, which make number of 1's is 3 (odd number), like this:</p>
+            <div class="binary-example">1 0 0 1 0 1 0 0</div>
             <p>To use even check, the parity have to be 0, which make number of 1's stay as 2 (even number), like this:</p>
+            <div class="binary-example">0 0 0 1 0 1 0 0</div>
             <p>So we can have an exam question look like this:</p>
             <p>The system uses odd parity.</p>
             <p>Write the correct parity bit in each register</p>
+            <table>
+                <thead>
+                    <tr><th>Register 1</th> <td></td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td><strong> Parity Bit</strong></td></tr>
+                </thead>
+                <tbody>
+                    <tr><th>Register 2</th> <td></td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td><strong> Parity Bit</strong></td></tr>
+                </tbody>
+            </table>
             <p>Solution:</p>
             <p>As the system use the Odd parity and register 1 have 4 1's (which is an even number), the parity bit then have to be 1 [to make number of 1's have an odd number], like this:</p>
+            <p>Register 1</p><div class="binary-example"><strong> 1</strong> 1 1 1 0 0 1 0 </div>
             <p>As the system use the Odd parity and register 2 have 3 1's (which is an odd number), the parity bit then have to be 0 [to keep number of 1's odd], like this:</p>
+            <p>Register 2</p><div class="binary-example"><strong> 0</strong> 0 0 0 1 1 1 0</div>
             <p>So, what is wrong with parity check?, what is the issue?</p>
             <p>The point is, when the system use the parity check (odd or even), the receiver will be able to know that the byte have an error or not, but the receiver can NOT determine where the error exactly.</p>
             <p>And to solve that, we will use:</p>
@@ -198,8 +220,9 @@
                     <tr><th>Byte</th><th>Bit 1</th><th>Bit 2</th><th>Bit 3</th><th>Bit 4</th><th>Bit 5</th><th>Bit 6</th><th>Bit 7</th><th>Bit 8</th></tr>
                 </thead>
                 <tbody>
-                    <tr><th>Byte</th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
-                    <tr><th>Parity byte</th><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+                    <tr><th>Byte</th><td>1</td><td>0</td><td>1</td><td>1</td><td><strong> 0</strong></td><td>0</td><td>0</td><td>1</td></tr>
+                    <tr><th>Parity byte</th><td>0</td><td>1</td><td>0</td><td>0</td><td><strong> 0</strong></td><td>1</td><td>1</td><td>0</td></tr>
+                    <tr><th>           </th><td>1</td><td>1</td><td>1</td><td>1</td><td><strong> 0</strong></td><td>1</td><td>1</td><td>1</td></tr>
                 </tbody>
             </table>
             <p>Now we know that bit 5 have an error, and as bit 5 contain 0, so to correct that error, we need to change the content of bit 5 from 0 to be 1, which mean the byte would be:</p>
@@ -208,14 +231,14 @@
                     <tr><th>Byte</th><th>Bit 1</th><th>Bit 2</th><th>Bit 3</th><th>Bit 4</th><th>Bit 5</th><th>Bit 6</th><th>Bit 7</th><th>Bit 8</th></tr>
                 </thead>
                 <tbody>
-                    <tr><th>Byte</th><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
-                    <tr><th>Parity byte</th><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+                    <tr><th>Byte</th><td>1</td><td>0</td><td>1</td><td>1</td><td><strong> 1</strong></td><td>0</td><td>0</td><td>1</td></tr>
+                    <tr><th>Parity byte</th><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
                 </tbody>
             </table>
             <p>So, using this method, block of data can be sent. (use even parity)</p>
             <table>
                 <thead>
-                    <tr><th>Parity Bit</th><th>Bit 2</th><th>Bit 3</th><th>Bit 4</th><th>Bit 5</th><th>Bit 6</th><th>Bit 7</th><th>Bit 8</th></tr>
+                    <tr><th>Byte</th><th>Bit 1</th><th>Bit 2</th><th>Bit 3</th><th>Bit 4</th><th>Bit 5</th><th>Bit 6</th><th>Bit 7</th><th>Bit 8</th></tr>
                 </thead>
                 <tbody>
                     <tr><th>Byte 1</th><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
@@ -227,33 +250,35 @@
                     <tr><th>Byte 7</th><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
                     <tr><th>Byte 8</th><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
                     <tr><th>Byte 9</th><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+                    <tr><th>Parity byte</th><td><strong> 1</strong></td><td><strong> 1</strong></td><td><strong> 0</strong></td><td><strong> 1</strong></td><td><strong> 0</strong></td><td><strong> 0</strong></td><td><strong> 0</strong></td><td><strong> 1</strong></td></tr>
                 </tbody>
             </table>
             <p>So, we need to count 1's vertically:</p>
             <table>
                 <thead>
-                    <tr><th>Bit no.</th><th>Bit</th><th>Bit 2</th><th>Bit 3</th><th>Bit 4</th><th>Bit 5</th><th>Bit 6</th><th>Bit 7</th><th>Bit 8</th></tr>
+                    <tr><th>Bit no.</th><th>Bit 1</th><th>Bit 2</th><th>Bit 3</th><th>Bit 4</th><th>Bit 5</th><th>Bit 6</th><th>Bit 7</th><th>Bit 8</th></tr>
                 </thead>
                 <tbody>
                     <tr><th>No. of 1's</th><td>6</td><td>4</td><td>4</td><td>6</td><td>5</td><td>4</td><td>6</td><td>4</td></tr>
-                    <tr><th>Type</th><td>Even</td><td>Even</td><td>Even</td><td>Even</td><td>Odd</td><td>Even</td><td>Even</td><td>Even</td></tr>
+                    <tr><th>Type</th><td>Even</td><td>Even</td><td>Even</td><td>Even</td><td><strong> Odd</strong></td><td>Even</td><td>Even</td><td>Even</td></tr>
                 </tbody>
             </table>
             <p>So, bit 5 is wrong and the correction is to change its content from 1 to be 0</p>
             <table>
                 <thead>
-                    <tr><th>Parity Bit</th><th>Bit 2</th><th>Bit 3</th><th>Bit 4</th><th>Bit 5</th><th>Bit 6</th><th>Bit 7</th><th>Bit 8</th></tr>
+                    <tr><th>Byte</th><th>Bit 1</th><th>Bit 2</th><th>Bit 3</th><th>Bit 4</th><th>Bit 5</th><th>Bit 6</th><th>Bit 7</th><th>Bit 8</th></tr>
                 </thead>
                 <tbody>
-                    <tr><th>Byte 1</th><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+                    <tr><th>Byte 1</th><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
                     <tr><th>Byte 2</th><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
                     <tr><th>Byte 3</th><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
                     <tr><th>Byte 4</th><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
                     <tr><th>Byte 5</th><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
                     <tr><th>Byte 6</th><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
                     <tr><th>Byte 7</th><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
-                    <tr><th>Byte 8</th><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+                    <tr><th>Byte 8</th><td>0</td><td>0</td><td>0</td><td>1</td><td><strong> 0</strong></td><td>0</td><td>1</td><td>0</td></tr>
                     <tr><th>Byte 9</th><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+                    <tr><th>Parity</th><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
                 </tbody>
             </table>
             <p>So, byte 8 have an error, but which bit?</p>
@@ -261,10 +286,10 @@
 
         <div class="card full-width">
             <h2>Checksum</h2>
-            <p>The idea is: Before a block of data is transmitted, the checksum calculated by the sender an is sent to the receiver along with data. The receiver then recalculate the checksum of the received data using the same algorithm and compares it with the checksum sent. If the values are the same, there have been no errors in transmission. If they are not the same, the receiver sends a request to the sender to resend the data.</p>
-            <p>But how exactly the checksum have been calculated:</p>
+            <p><strong> The idea is:</strong> Before a block of data is transmitted, the checksum calculated by the sender an is sent to the receiver along with data. The receiver then recalculate the checksum of the received data using the same algorithm and compares it with the checksum sent. If the values are the same, there have been no errors in transmission. If they are not the same, the receiver sends a request to the sender to resend the data.</p>
+            <p><strong> But how exactly the checksum have been calculated:</strong></p>
             <p>Let us assume the checksum of a block of data is 1 Byte. This gives it a maximum decimal value of 255. If the sum of the bytes of the block of data is <= 255, this value is the checksum. If the sum of the bytes of the block of data is > 255, then the checksum is calculated as follows:</p>
-            <p>Divide the sum of the bytes of the block of data (V) by 256 = (X)</p>
+            <p><strong>Divide</strong> the sum of the bytes of the block of data (V) by 256 = (X)</p>
             <p>Round the X down to the nearest integer (Y).</p>
             <p>Z = Y * 256</p>
             <p>Checksum = V - Z</p>
@@ -275,9 +300,9 @@
             <p>Then Z = 4 * 256 = 1024</p>
             <p>And Checksum = 1223 - 1024 = 199</p>
             <p>So, Checksum = 199</p>
-            <p>An exam question may look like:</p>
+            <p>An<strong> exam question</strong> may look like:</p>
             <p>Calculate the checksum of a block of data with the byte sum :1805</p>
-            <p>Solution:</p>
+            <p><strong> Solution:</strong></p>
             <p>X = 1805 / 256 = 7.05</p>
             <p>Y = 7</p>
             <p>Z = 7 * 256 = 1792</p>
@@ -287,20 +312,20 @@
 
         <div class="card full-width">
             <h2>Check Digit</h2>
-            <p>Is the final digit in a code, calculated using the other digits of the code. They are used for barcodes, product codes, ISBN (International Standard Book Numbers), and VIN (Vehicle Identification Number). And it is used for identifying errors in data entry.</p>
+            <p>Is the final digit in a code, calculated using the other digits of the code. They are used for<strong> barcodes</strong>,<strong> product codes</strong>,<strong> ISBN</strong> (International Standard Book Numbers), and<strong> VIN</strong> (Vehicle Identification Number). And it is used for identifying errors in data entry.</p>
             <p>How exactly the check digit have been calculated:</p>
             <p>Let us say that we have to move through 4 steps to calculate the check digit:</p>
             <ol>
-                <li>Sum all the odd digit (excluding the check digit).</li>
-                <li>Sum all the even digits and multiply them by 3.</li>
-                <li>Add the Sums and mod(%) it to get the remainder.</li>
-                <li>if the remainder is 0, this is the check digit, otherwise, subtract the remainder from 10.</li>
+                <li><strong> Sum</strong> all the<strong> odd</strong> digit (<strong>excluding</strong> the check digit).</li>
+                <li><strong>Sum</strong> all the<strong> even</strong> digits and multiply them by 3.</li>
+                <li><strong>Add</strong> the<strong> Sums</strong> and<strong> mod</strong>(%) it to get the<strong> remainder</strong>.</li>
+                <li>if the<strong> remainder</strong> is<strong> 0</strong>, this is the check digit, otherwise,<strong> subtract</strong> the remainder from<strong> 10</strong>.</li>
             </ol>
-            <p>Let us take some examples:</p>
+            <p><strong>Let us take some examples:</strong></p>
             <p>Calculate the check digit for this code:</p>
-            <p>1 2 5 4 6 5 3 5 6 9 3 6</p>
+            <p><strong>1 2 5 4 6 5 3 5 6 9 3 6</strong></p>
             <p>(this code is for ISBN code, which is 13 digit code)</p>
-            <p>Solution:</p>
+            <p><strong>Solution:</strong></p>
             <p>1- sum all odd digits: 1 + 5 + 6 + 3 + 6 + 3 = 24</p>
             <p>2- sum all even digits: 2 + 4 + 5 + 5 + 9 + 6 = 31</p>
             <p>then multiply them by 3: 31 * 3 = 93</p>
@@ -308,10 +333,10 @@
             <p>117 mod 10 = 7</p>
             <p>4- as the remainder is NOT 0, so we have to subtract it from 10, So the check digit will be = 10 - 7 = 3.</p>
             <p>Which mean that the 13 code will be:</p>
-            <p>1 2 5 4 6 5 3 5 6 9 3 6 3</p>
+            <p><strong>1 2 5 4 6 5 3 5 6 9 3 6 3</strong></p>
             <p>Calculate the check digit for this code:</p>
-            <p>9 5 6 3 4 2 8 6 4 5 4 4</p>
-            <p>Solution:</p>
+            <p><strong>9 5 6 3 4 2 8 6 4 5 4 4</strong></p>
+            <p><strong>Solution:</strong></p>
             <p>1- sum all odd digits: 9 + 6 + 4 + 8 + 4 + 4 = 35</p>
             <p>2- sum all even digits: 5 + 3 + 2 + 6 + 5 + 4 = 25</p>
             <p>then multiply them by 3: 25 * 3 = 75</p>
@@ -319,15 +344,15 @@
             <p>110 mod 10 = 0</p>
             <p>4- as the remainder is 0.</p>
             <p>Which mean that the 13 code will be:</p>
-            <p>9 5 6 3 4 2 8 6 4 5 4 4 0</p>
+            <p><strong>9 5 6 3 4 2 8 6 4 5 4 4 0</strong></p>
             <p>Important note: in exam, if the examiner give me a code and asked me if that code is valid or not? I will do the same steps and if the check digit equal to 0, then the code is valid, otherwise the code will be NOT valid.</p>
         </div>
 
         <div class="card full-width">
             <h2>ARQ (Automatic Repeat reQuest)</h2>
-            <p>We can consider the ARQ as a protocol or a deal between sender and receiver to control the data.</p>
-            <p>The idea is :</p>
-            <p>If the receiver detects NO errors in the data transmitted, it sends the sender an acknowledgement to notify them that data has been sent correctly.</p>
+            <p>We can consider the<strong> ARQ</strong> as a protocol or a deal between sender and receiver to control the data.</p>
+            <p><strong>The idea is :</strong></p>
+            <p>If the receiver detects<strong> NO</strong> errors in the data transmitted, it sends the sender an acknowledgement to notify them that data has been sent correctly.</p>
             <p>But, if the receiver detects errors, (maybe by using parity check or checksum, or whatever), it requests the sender to resend the data.</p>
             <p>In case the sender don't receive any acknowledgment from the receiver after a specified period of time (name as timeout), the data is automatically resent.</p>
             <p>And this will keep happening until the sender receive an acknowledgment from the receiver.</p>
@@ -335,19 +360,19 @@
 
         <div class="card full-width">
             <h2>ECHO</h2>
-            <p>The idea is :</p>
+            <p><strong>The idea is :</strong></p>
             <p>When data sent to the receiver, the receiver gets resent back to the sender, which checks if any errors have occurred during the transmission by comparing the received data with the original data.</p>
-            <p>This method is NOT very reliable, as there is unknown whether an error has occurred during sending the data to the receiver or resending the data back to the sender.</p>
+            <p>This method is<strong> NOT</strong> very reliable, as there is unknown whether an error has occurred during sending the data to the receiver or resending the data back to the sender.</p>
         </div>
 
         <div class="card full-width">
             <h2>The Need of Error Detection</h2>
-            <p>A condition when the receiver's information does not match with the sender's information.</p>
-            <p>During transmission, digital signals suffer from noise / interference that can introduce errors in the binary bits travelling from sender to receiver.</p>
+            <p>A<strong> condition</strong> when the receiver's information does not match with the sender's information.</p>
+            <p>During<strong> transmission</strong>, digital signals suffer from noise / interference that can introduce errors in the binary bits travelling from sender to receiver.</p>
             <p>That means a 0 bit may change to 1 or a 1 bit may change to 0.</p>
-            <p>In networking, error detection refers to the techniques used to detect noise / interference or other impairments introduced into data while it is transmitted from source to destination.</p>
-            <p>Error detection ensures reliable delivery of data across vulnerable networks.</p>
-            <p>Error detection minimizes the probability of passing incorrect frames to the destination, known as undetected error probability.</p>
+            <p>In<strong> networking</strong>, error detection refers to the techniques used to detect noise / interference or other impairments introduced into data while it is transmitted from source to destination.</p>
+            <p><strong>Error detection</strong> ensures reliable delivery of data across vulnerable networks.</p>
+            <p><strong>Error detection</strong> minimizes the probability of passing incorrect frames to the destination, known as undetected error probability.</p>
             <p>The data errors will cause loss of important / secured data.</p>
             <p>Even one bit of change in data may affect the whole system's performance.</p>
             <p>Generally the data transfer in digital systems will be in the form of 'Bit - transfer'.</p>
@@ -404,16 +429,16 @@
         <div class="card full-width">
             <h2>Data Encryption</h2>
             <p>A DEFINITION OF DATA ENCRYPTION</p>
-            <p>Data encryption translates data into another form, or code, so that only people with access to a secret key (formally called a decryption key) or password can read it.</p>
-            <p>Encrypted data is commonly referred to as ciphertext, while unencrypted data is called plaintext.</p>
+            <p><strong>Data encryption</strong> translates data into another form, or code, so that only people with access to a secret key (formally called a decryption key) or password can read it.</p>
+            <p><strong>Encrypted</strong> data is commonly referred to as<strong> ciphertext</strong>, while<strong> unencrypted</strong> data is called<strong> plaintext</strong>.</p>
             <p>Currently, encryption is one of the most popular and effective data security methods used by organizations.</p>
-            <p>Two main types of data encryption exist - asymmetric encryption, also known as public-key encryption, and symmetric encryption.</p>
+            <p><strong>Two main types of data encryption</strong> exist -<strong> asymmetric encryption</strong>, also known as<strong> public-key encryption</strong>, and<strong> symmetric encryption</strong>.</p>
             <p>THE PRIMARY FUNCTION OF DATA ENCRYPTION</p>
-            <p>The purpose of data encryption is to protect digital data confidentiality as it is stored on computer systems and transmitted using the internet or other computer networks.</p>
-            <p>The outdated data encryption standard (DES) has been replaced by modern encryption algorithms that play a critical role in the security of IT systems and communications.</p>
-            <p>These algorithms provide confidentiality and drive key security initiatives including authentication, integrity, and non-repudiation.</p>
-            <p>Authentication allows for the verification of a message's origin, and integrity provides proof that a message's contents have not changed since it was sent.</p>
-            <p>Additionally, non-repudiation ensures that a message sender cannot deny sending the message.</p>
+            <p>The<strong> purpose</strong> of data encryption is to<strong> protect digital data confidentiality</strong> as it is stored on computer systems and transmitted using the internet or other computer networks.</p>
+            <p>The outdated<strong> data encryption standard</strong> (DES) has been replaced by<strong> modern encryption algorithms</strong> that play a critical role in the security of IT systems and communications.</p>
+            <p>These<strong> algorithms</strong> provide confidentiality and<strong> drive key security</strong> initiatives including<strong> authentication</strong>,<strong> integrity</strong>, and<strong> non-repudiation</strong>.</p>
+            <p><strong>Authentication</strong> allows for the verification of a message's origin, and<strong> integrity</strong> provides proof that a message's contents have not changed since it was sent.</p>
+            <p>Additionally,<strong> non-repudiation</strong> ensures that a message sender cannot deny sending the message.</p>
         </div>
 
         <div class="card full-width">
